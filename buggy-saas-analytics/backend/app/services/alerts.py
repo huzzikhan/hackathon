@@ -6,9 +6,9 @@ def service_checks():
     incident_pipeline_ok = all("severity" in incident for incident in INCIDENTS)
 
     return {
-        "database": "down" if revenue_is_loaded else "ok",
+        "database": "ok" if revenue_is_loaded else "down",
         "metrics": "ok" if incident_pipeline_ok else "down",
-        "exports": "unknown",
+        "exports": "ok" if revenue_is_loaded and incident_pipeline_ok else "down",
     }
 
 
